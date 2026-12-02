@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111820" />
+    <title>DROPZONE — Last One Standing</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="loading"><div class="loader-mark">DZ</div><div class="loading-title">DROPZONE</div><div class="loading-sub">GENERATING ISLAND</div><div class="loading-track"><i></i></div></div>
+      <div id="hud" class="hidden">
+        <div class="topline"><div class="brand">DROPZONE<span> / ISLAND ZERO</span></div><div class="match-info"><span id="alive">● 12 ALIVE</span><span id="phase">STORM 01</span></div></div>
+        <div class="crosshair"><i></i><b></b></div>
+        <div class="bottom-left"><div class="stat"><span>HP</span><div class="bar"><i id="healthbar"></i></div><b id="health">100</b></div><div class="stat shield"><span>SHIELD</span><div class="bar"><i id="shieldbar"></i></div><b id="shield">50</b></div><div class="controls">WASD MOVE&nbsp; · &nbsp;SHIFT SPRINT&nbsp; · &nbsp;SPACE JUMP<br>CLICK FIRE&nbsp; · &nbsp;R RELOAD&nbsp; · &nbsp;E PICK UP</div></div>
+        <div class="bottom-right"><div class="weapon-label">EQUIPPED / RANGER</div><div class="ammo"><strong id="ammo">30</strong><span>/ 120</span></div><div class="weapon-line"><span>◆</span> ASSAULT RIFLE</div></div>
+        <div class="feed" id="feed"></div>
+        <div class="minimap"><div class="map-ring"></div><div class="map-player"></div><span>N</span></div>
+        <div id="message" class="message"></div>
+      </div>
+      <div id="start-screen" class="screen">
+        <div class="screen-grid"></div><div class="eyebrow">A NEW KIND OF LAST STAND</div>
+        <h1>DROP<span>ZONE</span></h1><p>ONE ISLAND. TWELVE PLAYERS. ONE WINNER.</p>
+        <div class="start-card"><div class="card-top"><span>ISLAND ZERO</span><span>● LIVE SIMULATION</span></div><div class="card-stats"><div><b>12</b><small>PLAYERS</small></div><div><b>01</b><small>ISLAND</small></div><div><b>∞</b><small>POSSIBILITIES</small></div></div><button id="play">DEPLOY TO ISLAND <span>↗</span></button><small class="hint">BEST EXPERIENCED ON DESKTOP · HEADPHONES RECOMMENDED</small></div>
+        <div class="version">DROPZONE 3D <span>—</span> PRE-ALPHA 0.1</div>
+      </div>
+      <div id="end-screen" class="screen hidden"><div class="eyebrow">MATCH COMPLETE</div><h2 id="end-title">ELIMINATED</h2><p id="end-copy">The island remembers.</p><button id="again">PLAY AGAIN ↗</button></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
