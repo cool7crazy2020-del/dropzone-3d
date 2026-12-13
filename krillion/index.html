@@ -6,7 +6,6 @@
 <div class="nav"><div class="brand">K R I L L I O N</div><div class="mode">ENDLESS PRACTICE</div></div>
 <header><h1>GO <span class="shine">DEEPER.</span></h1><p>Seven questions. One ocean of possible answers. How rare can you go?</p></header>
 <div class="stats"><div class="stat"><small>Current depth</small><b id="depth">0 m</b></div><div class="stat"><small>Dive score</small><b id="score">0 / 700</b></div><div class="stat"><small>Dives completed</small><b id="dives">0</b></div></div>
-<section class="card screen" id="intro"><div class="eyebrow">THE ENDLESS TRENCH</div><div class="depth">7 chances.<br><span class="shine">Go rare.</span></div><p class="desc">Answer seven open questions. Familiar answers earn a little. Unusual answers earn more depth. You can start a brand-new dive whenever you surface.</p><button class="btn" id="start" type="button">BEGIN DESCENT ↓</button><p class="note">25 seconds per question · One answer each · No daily limit</p></section>
 <section class="card screen hidden" id="play"><div class="eyebrow" id="qcount">QUESTION 1 OF 7</div><div class="timer-wrap"><div class="timer" id="timer"></div></div><div class="question" id="prompt"></div><div class="inputrow"><input id="answer" maxlength="60" autocomplete="off" placeholder="Type one answer…"><button class="btn" id="submit">LOCK IT IN</button></div><p class="note" id="feedback">Find an answer that fits. Think past the obvious.</p><div class="history" id="dots"></div></section>
 <section class="card screen hidden" id="result"><div class="eyebrow">DIVE COMPLETE</div><div class="tier" id="tier">THE DEEP</div><div class="points" id="finalscore">0 / 700</div><div class="depth" id="finaldepth">0 m</div><p class="desc" id="summary"></p><div class="meter"><i id="meter"></i></div><p class="note" id="breakdown"></p><button class="btn" id="again" type="button">DIVE AGAIN ↻</button></section>
 <p class="foot">INDEPENDENT ENDLESS TRIVIA · ORIGINAL PRACTICE QUESTION SET · PROGRESS STAYS ON THIS DEVICE</p>
@@ -39,7 +38,7 @@ const storage={get(key,fallback){try{return localStorage.getItem(key)??fallback}
 let questions=[],idx=0,score=0,answers=[],timer=null,left=25,dives=Number(storage.get("krillionDives","0"))||0,locked=false;
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function show(id){["intro","play","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function show(id){["play","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function updateStats(){ $("depth").textContent=(score*10).toLocaleString()+" m";$("score").textContent=score+" / 700";$("dives").textContent=dives}
 function begin(){questions=shuffle(bank).slice(0,7);idx=0;score=0;answers=[];show("play");updateStats();question()}
 function question(){locked=false;left=25;$("qcount").textContent="QUESTION "+(idx+1)+" OF 7";$("prompt").textContent=questions[idx].q;$("answer").value="";$("answer").disabled=false;$("submit").disabled=false;$("feedback").textContent="Find an answer that fits. Think past the obvious.";$("dots").innerHTML=Array.from({length:7},(_,i)=>'<span class="dot '+(i<idx?"done":"")+'">'+(i<idx?"✓":i+1)+'</span>').join("");clock();$("answer").focus()}
@@ -47,10 +46,10 @@ function clock(){clearInterval(timer);const start=Date.now();timer=setInterval((
 function submit(timeout=false){if(locked)return;locked=true;clearInterval(timer);const raw=$("answer").value.trim();const key=norm(raw);const list=questions[idx].a;let hit=Object.keys(list).find(k=>norm(k)===key);let pts=hit?list[hit]:0;score+=pts;answers.push({raw,pts,hit});$("answer").disabled=true;$("submit").disabled=true;$("feedback").textContent=timeout&&!raw?"TIME'S UP · NO ANSWER LANDED":pts?("ACCEPTED · "+tier(pts)+" · "+pts+" POINTS"):"NOTHING LANDED · 0 POINTS";updateStats();$("dots").innerHTML=Array.from({length:7},(_,i)=>'<span class="dot '+(i<=idx?"done":"")+'">'+(i<=idx?"✓":i+1)+'</span>').join("");setTimeout(()=>{idx++;if(idx<7)question();else finish()},1150)}
 function tier(p){return ({10:"PLANKTON",15:"TOO CLEVER",30:"SCHOOLER",60:"RARE",85:"DEEP CUT",100:"ONE IN A KRILLION"})[p]||"SURFACE"}
 function finish(){dives++;storage.set("krillionDives",dives);updateStats();$("finalscore").textContent=score+" / 700";$("finaldepth").textContent=(score*10).toLocaleString()+" METRES";$("tier").textContent=score>=600?"THE TRENCH":score>=400?"THE ABYSS":score>=200?"THE MIDNIGHT ZONE":"THE OPEN OCEAN";$("summary").textContent=score>=500?"An incredible descent. You found some seriously uncommon answers.":score>=250?"Solid dive. There is always a rarer answer hiding somewhere.":"You made it back to the surface. Think beyond your first instinct next time."; $("meter").style.width=(score/700*100)+"%";$("breakdown").textContent=answers.map(x=>x.pts||0).join("  ·  ")+" points per question";show("result")}
-function safeBegin(){try{begin()}catch(error){console.error("Krillion start error:",error);show("intro");$("start").disabled=false;$("feedback").textContent="Could not start this dive. Refresh the page and try again."}}
-$("start").addEventListener("click",safeBegin);
+function safeBegin(){try{begin()}catch(error){console.error("Krillion start error:",error);show("play");$("feedback").textContent="Could not start this dive. Refresh the page and try again."}}
 $("again").addEventListener("click",safeBegin);
 $("submit").addEventListener("click",()=>submit(false));
 $("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit(false)});
 updateStats();
+safeBegin();
 </script></body></html>
