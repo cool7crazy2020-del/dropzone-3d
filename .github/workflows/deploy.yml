@@ -28,6 +28,8 @@ jobs:
         run: npm install
       - name: Build game
         run: npm run build
+      - name: Include standalone Krillion game
+        run: cp -R krillion ./dist/krillion
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
