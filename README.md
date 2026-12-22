@@ -1,41 +1,30 @@
-# DROPZONE 3D
+# DROPZONE: WILDS
 
-A browser-based, Fortnite-inspired third-person battle royale prototype built with **Three.js** and **Vite**.
+A browser-based 3D open-world exploration and building adventure, powered by Three.js + Vite.
 
-## Run locally
-
+## Run
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite.
-
 ## Controls
+- WASD — move, mouse — look, Shift — sprint, Space — jump
+- E — interact / gather / talk
+- B — toggle build mode, 1–4 — choose build piece, click — place
+- Q — deploy / stow glider, M — atlas, Esc — pause
 
-- **W A S D** — move
-- **Mouse** — look / aim
-- **Left click** — fire
-- **Shift** — sprint
-- **Space** — jump
-- **R** — reload
-- **E** — collect nearby loot
-- **Esc** — release mouse pointer
+## World systems
+- Procedural island terrain, forests, rivers, cliffs, caves and points of interest
+- Day/night cycle, dynamic weather and ambient world effects
+- Third-person movement, sprinting, jumping and gliding
+- Resource gathering, inventory, collectible discoveries and persistent progress
+- Quest journal, NPC encounters, hidden relics and exploration rewards
+- Freeform building: beacons, walls, platforms and cabins
+- World atlas with discovered landmarks and player location
+- Autosave in browser storage; reset option in pause menu
 
-## Current prototype
-
-- Procedurally populated island with trees, rocks, water and small settlements
-- Third-person player and follow camera
-- Eleven simple enemy bots
-- Basic hits, eliminations, health and shield
-- Ammo pickups, health pickups and shield pickups
-- Closing storm boundary
-- Start screen, HUD, minimap and match-end screen
-
-## Notes
-
-This is an early single-player prototype. Bot combat and the storm are game systems, not online multiplayer. Multiplayer, building, animation rigs, sound, proper weapon models and mobile controls are planned for later iterations.
+This is a single-player browser adventure. Multiplayer and cloud saves are not included.
 
 ## Deploy
-
-Import this repository into Vercel. The default Vite build command is `npm run build` and the output directory is `dist`.
+Vite build output is `dist`. The GitHub Pages workflow deploys the built site automatically on pushes to `main`.
