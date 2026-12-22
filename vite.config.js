@@ -1,0 +1,1 @@
+export default { base: '/dropzone-3d/' };
