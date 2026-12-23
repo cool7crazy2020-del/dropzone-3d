@@ -1,36 +1,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2f0eb">
-<title>Fashion Archive — DROPZONE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11110f">
+<title>DROPZONE — The Fashion Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header class="nav"><a class="logo" href="/">DROPZONE<span>®</span></a><span class="nav-center">INDEPENDENT FASHION INDEX</span><a class="nav-link" href="/">MAIN SITE ↗</a></header>
+<div class="topline"><span>DROPZONE® — INDEPENDENT STYLE INDEX</span><span>ISSUE 001&nbsp;&nbsp; / &nbsp;&nbsp;EST. 2026</span><span>NOTHING ORDINARY <b>✳</b></span></div>
+<header class="nav"><a class="logo" href="/">dropzone<span>®</span></a><div class="nav-mid">THE GLOBAL FASHION INDEX</div><a class="nav-link" href="/">BACK TO DROPZONE <span>↗</span></a></header>
 <main>
-<section class="masthead"><div class="overline"><span>VOL. 001</span><span>THE FASHION ARCHIVE / 2026</span></div><h1>THE<br><i>FASHION</i><br>ARCHIVE<span class="period">.</span></h1><div class="intro"><p>A living index of pieces, labels and references. Search by instinct. Filter by detail. Find your next uniform.</p><span class="side-note">CURATED FOR THE<br>STYLE-OBSESSED.</span></div></section>
+<section class="hero">
+ <div class="hero-meta"><span><i class="live-dot"></i> THE ARCHIVE IS OPEN</span><span>001 — 099 / SEARCH EDITION</span></div>
+ <div class="hero-title"><div class="hero-kicker">A FIELD GUIDE TO WHAT'S NEXT.</div><h1>FASHION<br><em>IS A</em> <span>FIND.</span></h1><div class="hero-index">DZ<br>001</div></div>
+ <div class="hero-bottom"><p>Discover independent labels, rare pieces, everyday uniforms and things you didn't know you were looking for.</p><div class="hero-stamp">CURATED<br>BY CURIOSITY<br><b>↘</b></div></div>
+ <div class="hero-rule"><span>SCROLL TO EXPLORE</span><span>↓</span><span>STYLE HAS NO SINGLE SOURCE.</span></div>
+</section>
 <section class="search-section">
-<div class="section-top"><span>01 — DEFINE YOUR SEARCH</span><span>SEARCH THE ARCHIVE</span></div>
-<form id="finder-form">
-<div class="searchline"><input id="query" type="search" placeholder="Try “washed black zip hoodie” or “wide-leg denim”" autocomplete="off"><button type="submit">SEARCH ↗</button></div>
-<div class="filters">
-<label>STYLE<select id="style"><option value="">All styles</option><option>Streetwear</option><option>Skatewear</option><option>Vintage</option><option>Y2K</option><option>Minimalist</option><option>Techwear</option><option>Workwear</option><option>Avant-garde</option><option>Gorpcore</option></select></label>
-<label>CATEGORY<select id="category"><option value="">All categories</option><option>Hoodies and zip-ups</option><option>T-shirts</option><option>Shirts</option><option>Jackets</option><option>Jeans and pants</option><option>Shorts</option><option>Shoes</option><option>Accessories</option></select></label>
-<label>COLOR<select id="color"><option value="">Any color</option><option>Black</option><option>White</option><option>Grey</option><option>Brown</option><option>Blue</option><option>Green</option><option>Red</option><option>Silver</option></select></label>
-<label>SIZE<select id="size"><option value="">Any size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
-<label>MIN PRICE<input id="min-price" type="number" min="0" placeholder="$0"></label>
-<label>MAX PRICE<input id="max-price" type="number" min="0" placeholder="No limit"></label>
-<label>FIT<select id="fit"><option value="">Any fit</option><option>Oversized</option><option>Relaxed</option><option>Regular</option><option>Slim</option><option>Baggy</option><option>Cropped</option></select></label>
-<label>CONDITION<select id="condition"><option value="">Any condition</option><option>New</option><option>Secondhand</option></select></label>
-</div><div class="form-foot"><button type="reset" class="reset">CLEAR FILTERS ↺</button><span>NO HYPE. JUST GOOD FINDS.</span></div>
-</form>
+ <div class="section-heading"><div><span class="eyebrow">01 / THE SEARCH ROOM</span><h2>Find your <i>frequency.</i></h2></div><span class="heading-note">SEARCH BY PIECE.<br>REFINE BY FEELING.</span></div>
+ <form id="finder-form">
+  <div class="searchline"><span class="search-symbol">⌕</span><input id="query" type="search" placeholder="What are you looking for?" autocomplete="off"><button type="submit">SEARCH THE INDEX <b>↗</b></button></div>
+  <div class="filter-label"><span>REFINE YOUR SEARCH</span><span>FILTERS / 08</span></div>
+  <div class="filters">
+   <label><span>01 — STYLE</span><select id="style"><option value="">All styles</option><option>Streetwear</option><option>Skatewear</option><option>Vintage</option><option>Y2K</option><option>Minimalist</option><option>Techwear</option><option>Workwear</option><option>Avant-garde</option><option>Gorpcore</option></select></label>
+   <label><span>02 — CATEGORY</span><select id="category"><option value="">All categories</option><option>Hoodies and zip-ups</option><option>T-shirts</option><option>Shirts</option><option>Jackets</option><option>Jeans and pants</option><option>Shorts</option><option>Shoes</option><option>Accessories</option></select></label>
+   <label><span>03 — COLOR</span><select id="color"><option value="">Any color</option><option>Black</option><option>White</option><option>Grey</option><option>Brown</option><option>Blue</option><option>Green</option><option>Red</option><option>Silver</option></select></label>
+   <label><span>04 — SIZE</span><select id="size"><option value="">Any size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+   <label><span>05 — PRICE FROM</span><input id="min-price" type="number" min="0" placeholder="$ 0"></label>
+   <label><span>06 — PRICE TO</span><input id="max-price" type="number" min="0" placeholder="No limit"></label>
+   <label><span>07 — SILHOUETTE</span><select id="fit"><option value="">Any fit</option><option>Oversized</option><option>Relaxed</option><option>Regular</option><option>Slim</option><option>Baggy</option><option>Cropped</option></select></label>
+   <label><span>08 — CONDITION</span><select id="condition"><option value="">Any condition</option><option>New</option><option>Secondhand</option></select></label>
+  </div>
+  <div class="form-foot"><button type="reset" class="reset">↺ &nbsp; RESET ALL FILTERS</button><span>GOOD TASTE IS PERSONAL.</span><span class="filter-count">08 PARAMETERS</span></div>
+ </form>
 </section>
-<section class="results" id="results"><div class="result-head"><div><span class="section-tag">02 — THE INDEX</span><h2 id="result-title">Waiting for a search<span>.</span></h2></div><span id="result-count">0 RESULTS</span></div>
-<div id="setup-note" class="notice"><b>ARCHIVE SEARCH</b><p>Search results will appear right here. This page uses Google's Programmable Search embed to display results inside DROPZONE, rather than sending you to a separate Google page.</p><p class="small">One-time setup is required: add your Google Programmable Search Engine ID in <code>app.js</code>. The exact line is marked clearly.</p></div>
-<div id="search-status" class="status" aria-live="polite"></div>
-<div id="google-results" class="google-results"><div class="gcse-searchresults-only" data-gname="dropzoneArchive"></div></div>
+<section class="results" id="results">
+ <div class="result-head"><div><span class="eyebrow">02 / THE FINDINGS</span><h2 id="result-title">The archive <i>awaits.</i></h2></div><span id="result-count">0 / RESULTS</span></div>
+ <div id="setup-note" class="notice"><div class="notice-mark">DZ<span>®</span></div><div><b>YOUR NEXT FIND STARTS HERE.</b><p>Enter a piece, label or aesthetic above. Your search source needs to be connected before live results can appear here.</p><p class="small">DROPZONE FASHION INDEX — ISSUE 001</p></div></div>
+ <div id="search-status" class="status" aria-live="polite"></div>
+ <div id="google-results" class="google-results"><div class="gcse-searchresults-only" data-gname="dropzoneArchive"></div></div>
 </section>
-</main><footer><span>DROPZONE® / FASHION ARCHIVE</span><span>BUILT TO FIND YOUR OWN LANE.</span></footer>
+<section class="endnote"><span>ENDLESS REFERENCES.</span><strong>NO RULEBOOK.</strong><span>DROPZONE® / 2026</span></section>
+</main>
+<footer><span>© DROPZONE — FASHION INDEX</span><span>MADE FOR THE ONES WHO LOOK CLOSER.</span><a href="/">RETURN HOME ↗</a></footer>
 <script src="./app.js"></script>
 </body></html>
