@@ -1,7 +1,7 @@
 import './style.css';
 import flac from '@audio/encode-flac';
 
-const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)], esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 const dbName='sol-vocal-studio';
 let ctx=null, master=null, tracks=[], clips=[], selectedTrack=null, selectedClip=null, recording=null, micStream=null, recChunks=[], playSources=[], playing=false, playStart=0, playRAF=0, zoom=1, snap=0.25, projectName='Untitled Session', recStarted=0;
