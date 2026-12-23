@@ -1,1 +1,1 @@
-{"name":"nova-creative-os","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview --host 0.0.0.0"},"devDependencies":{"vite":"^7.1.7"}}
+{"name":"studio-vocal-workspace","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview --host 0.0.0.0"},"dependencies":{"@audio/encode-flac":"^1.4.4"},"devDependencies":{"vite":"^7.1.7"}}
