@@ -1,76 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111111">
-  <meta name="description" content="DROPZONE Fashion Finder — discover clothes that fit your style and budget.">
-  <title>Fashion Finder — DROPZONE</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2f0eb">
+<title>Fashion Archive — DROPZONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="wordmark" href="./">DROPZONE<span>®</span></a>
-    <div class="top-label">STYLE DISCOVERY / 001</div>
-    <a class="back-link" href="/">BACK TO HOME ↗</a>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="eyebrow"><i></i> YOUR PERSONAL STYLE SEARCH ENGINE</div>
-      <h1>FIND YOUR<br><span>NEXT FIT.</span></h1>
-      <p>Tell us what you're looking for. Set your budget. Find pieces that match your taste.</p>
-      <div class="hero-index">DROPZONE FASHION FINDER <span>— EST. 2026</span></div>
-    </section>
-
-    <section class="finder" aria-label="Fashion search filters">
-      <div class="section-heading"><div><span class="kicker">01 / THE SEARCH</span><h2>What are we finding?</h2></div><span class="optional">START WITH A VIBE</span></div>
-      <form id="finder-form">
-        <label class="field-label" for="query">DESCRIBE THE PIECE</label>
-        <div class="search-wrap"><span class="search-icon">⌕</span><input id="query" type="search" placeholder="e.g. washed black zip-up hoodie, baggy denim, silver belt..." autocomplete="off"><button type="submit">FIND IT <span>↗</span></button></div>
-        <div class="filter-grid">
-          <div class="filter-block">
-            <label class="field-label" for="category">CATEGORY</label>
-            <select id="category"><option value="">Anything</option><option>Hoodies & zip-ups</option><option>T-shirts</option><option>Shirts</option><option>Jackets</option><option>Jeans & pants</option><option>Shorts</option><option>Shoes</option><option>Accessories</option></select>
-          </div>
-          <div class="filter-block">
-            <label class="field-label" for="style">FASHION TYPE</label>
-            <select id="style"><option value="">Any style</option><option>Streetwear</option><option>Skate</option><option>Vintage</option><option>Minimalist</option><option>Y2K</option><option>Techwear</option><option>Avant-garde</option><option>Luxury</option><option>Workwear</option><option>Gorpcore</option></select>
-          </div>
-          <div class="filter-block">
-            <label class="field-label" for="color">COLOR</label>
-            <select id="color"><option value="">Any color</option><option>Black</option><option>White</option><option>Grey</option><option>Brown</option><option>Blue</option><option>Green</option><option>Red</option><option>Silver</option><option>Other</option></select>
-          </div>
-          <div class="filter-block">
-            <label class="field-label" for="size">SIZE</label>
-            <select id="size"><option value="">Any size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>One size</option></select>
-          </div>
-        </div>
-        <div class="budget-row">
-          <div class="budget-title"><label class="field-label">YOUR PRICE RANGE</label><span class="budget-note">USD / FLEXIBLE</span></div>
-          <div class="price-inputs"><label><span>MIN $</span><input id="min-price" type="number" min="0" max="10000" placeholder="0"></label><span class="dash">—</span><label><span>MAX $</span><input id="max-price" type="number" min="0" max="10000" placeholder="150"></label></div>
-        </div>
-        <div class="extra-row">
-          <div><label class="field-label" for="fit">FIT</label><select id="fit"><option value="">Any fit</option><option>Oversized</option><option>Relaxed</option><option>Regular</option><option>Slim</option><option>Baggy</option><option>Cropped</option></select></div>
-          <div><label class="field-label" for="condition">CONDITION</label><select id="condition"><option value="">New or secondhand</option><option>New</option><option>Secondhand / vintage</option></select></div>
-          <div><label class="field-label" for="sort">SORT BY</label><select id="sort"><option value="relevance">Best match</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></div>
-        </div>
-        <div class="form-bottom"><button class="reset" type="reset">↺ RESET FILTERS</button><span>NO SIGN-UP. JUST GOOD FINDS.</span></div>
-      </form>
-    </section>
-
-    <section class="results" id="results">
-      <div class="results-head"><div><span class="kicker">02 / YOUR RESULTS</span><h2>Ready when you are.</h2></div><span class="result-count" id="result-count">WAITING FOR SEARCH</span></div>
-      <div class="empty-state" id="empty-state"><div class="empty-mark">DZ<span>↗</span></div><h3>YOUR NEXT FIND STARTS HERE.</h3><p>Enter a search or choose a few filters above. We'll build a live shopping search around your exact taste and budget.</p><button id="quick-search" type="button">SHOW ME STREETWEAR UNDER $100 ↗</button></div>
-      <div class="search-summary hidden" id="search-summary"></div>
-      <div class="result-actions hidden" id="result-actions"><a id="google-shopping" target="_blank" rel="noopener noreferrer">GOOGLE SHOPPING ↗</a><a id="ebay-shopping" target="_blank" rel="noopener noreferrer">SECONDHAND FINDS ↗</a></div>
-      <div class="suggestions" id="suggestions"></div>
-      <p class="disclaimer hidden" id="disclaimer">These links open live third-party shopping searches. Prices, availability, sizing and seller details are set by each retailer and can change.</p>
-    </section>
-  </main>
-  <footer><span>DROPZONE® — FIND YOUR OWN LANE.</span><span>FASHION FINDER / 2026</span></footer>
-  <script src="./app.js"></script>
-</body>
-</html>
+<header class="nav"><a class="logo" href="/">DROPZONE<span>®</span></a><span class="nav-center">INDEPENDENT FASHION INDEX</span><a class="nav-link" href="/">MAIN SITE ↗</a></header>
+<main>
+<section class="masthead"><div class="overline"><span>VOL. 001</span><span>THE FASHION ARCHIVE / 2026</span></div><h1>THE<br><i>FASHION</i><br>ARCHIVE<span class="period">.</span></h1><div class="intro"><p>A living index of pieces, labels and references. Search by instinct. Filter by detail. Find your next uniform.</p><span class="side-note">CURATED FOR THE<br>STYLE-OBSESSED.</span></div></section>
+<section class="search-section">
+<div class="section-top"><span>01 — DEFINE YOUR SEARCH</span><span>SEARCH THE ARCHIVE</span></div>
+<form id="finder-form">
+<div class="searchline"><input id="query" type="search" placeholder="Try “washed black zip hoodie” or “wide-leg denim”" autocomplete="off"><button type="submit">SEARCH ↗</button></div>
+<div class="filters">
+<label>STYLE<select id="style"><option value="">All styles</option><option>Streetwear</option><option>Skatewear</option><option>Vintage</option><option>Y2K</option><option>Minimalist</option><option>Techwear</option><option>Workwear</option><option>Avant-garde</option><option>Gorpcore</option></select></label>
+<label>CATEGORY<select id="category"><option value="">All categories</option><option>Hoodies and zip-ups</option><option>T-shirts</option><option>Shirts</option><option>Jackets</option><option>Jeans and pants</option><option>Shorts</option><option>Shoes</option><option>Accessories</option></select></label>
+<label>COLOR<select id="color"><option value="">Any color</option><option>Black</option><option>White</option><option>Grey</option><option>Brown</option><option>Blue</option><option>Green</option><option>Red</option><option>Silver</option></select></label>
+<label>SIZE<select id="size"><option value="">Any size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+<label>MIN PRICE<input id="min-price" type="number" min="0" placeholder="$0"></label>
+<label>MAX PRICE<input id="max-price" type="number" min="0" placeholder="No limit"></label>
+<label>FIT<select id="fit"><option value="">Any fit</option><option>Oversized</option><option>Relaxed</option><option>Regular</option><option>Slim</option><option>Baggy</option><option>Cropped</option></select></label>
+<label>CONDITION<select id="condition"><option value="">Any condition</option><option>New</option><option>Secondhand</option></select></label>
+</div><div class="form-foot"><button type="reset" class="reset">CLEAR FILTERS ↺</button><span>NO HYPE. JUST GOOD FINDS.</span></div>
+</form>
+</section>
+<section class="results" id="results"><div class="result-head"><div><span class="section-tag">02 — THE INDEX</span><h2 id="result-title">Waiting for a search<span>.</span></h2></div><span id="result-count">0 RESULTS</span></div>
+<div id="setup-note" class="notice"><b>ARCHIVE SEARCH</b><p>Search results will appear right here. This page uses Google's Programmable Search embed to display results inside DROPZONE, rather than sending you to a separate Google page.</p><p class="small">One-time setup is required: add your Google Programmable Search Engine ID in <code>app.js</code>. The exact line is marked clearly.</p></div>
+<div id="search-status" class="status" aria-live="polite"></div>
+<div id="google-results" class="google-results"><div class="gcse-searchresults-only" data-gname="dropzoneArchive"></div></div>
+</section>
+</main><footer><span>DROPZONE® / FASHION ARCHIVE</span><span>BUILT TO FIND YOUR OWN LANE.</span></footer>
+<script src="./app.js"></script>
+</body></html>
